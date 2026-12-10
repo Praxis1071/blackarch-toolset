@@ -1,141 +1,141 @@
-# BlackArch Toolset
+# BlackArch Araç Seti
 
-A curated command reference for learning about, installing, and using selected security tools on BlackArch and Arch Linux.
+BlackArch ve Arch Linux üzerinde seçilmiş güvenlik araçlarını öğrenmek, kurmak ve kullanmak için hazırlanmış, düzenlenmiş bir komut başvuru kaynağı.
 
-## 📦 Contents
+## 📦 İçerik
 
-| File | Description |
+| Dosya | Açıklama |
 |---|---|
-| `HACKKOMUT.txt` | Tool usage commands, examples, and important notes |
-| `HACKTOOLS.txt` | Brief descriptions and categories of the tools |
-| `blackarch.txt` | Package list used during installation |
-| `install.sh` | Installation script that installs the toolset automatically |
-| `uninstall.sh` | Script that separately removes packages and the BlackArch repository configuration |
-| `LICENSE` | MIT license |
+| `HACKKOMUT.txt` | Araç kullanım komutları, örnekler ve önemli notlar |
+| `HACKTOOLS.txt` | Araçların kısa açıklamaları ve kategorileri |
+| `blackarch.txt` | Kurulum sırasında kullanılan paket listesi |
+| `install.sh` | Araç setini otomatik olarak kuran betik |
+| `uninstall.sh` | Paketleri ve BlackArch depo yapılandırmasını ayrı ayrı kaldıran betik |
+| `LICENSE` | MIT lisansı |
 
-## 🚀 Installation
+## 🚀 Kurulum
 
-This project is intended for Arch Linux- and BlackArch-based systems.
+Bu proje Arch Linux ve BlackArch tabanlı sistemler için hazırlanmıştır.
 
-### 1. Clone the repository
+### 1. Depoyu klonlayın
 
 ```bash
 git clone https://github.com/Praxis1071/blackarch-toolset.git
 cd blackarch-toolset
 ```
 
-### 2. Install the tools
+### 2. Araçları kurun
 
 ```bash
 chmod +x install.sh uninstall.sh
 sudo ./install.sh
 ```
 
-The `install.sh` script:
+`install.sh` betiği:
 
-- Checks for `pacman` and the required helper commands.
-- Checks whether the BlackArch repository is already configured on the system.
-- If the BlackArch repository is missing, verifies the official `strap.sh` script before running it and asks for your confirmation.
-- Installs the tools listed in the package list using `pacman`.
-- Avoids unnecessarily reinstalling packages that are already installed.
+- `pacman` ve gerekli yardımcı komutların mevcut olup olmadığını denetler.
+- BlackArch deposunun sistemde zaten yapılandırılmış olup olmadığını kontrol eder.
+- BlackArch deposu eksikse resmî `strap.sh` betiğini çalıştırmadan önce doğrular ve sizden onay ister.
+- Paket listesinde bulunan araçları `pacman` kullanarak kurar.
+- Zaten kurulu paketleri gereksiz yere yeniden kurmaktan kaçınır.
 
-**About system upgrades:** To avoid a partial upgrade on Arch Linux, the installation script runs `pacman -Syu` after obtaining your consent. This command may upgrade other updatable packages on your system, not just the toolset packages. Back up important data before proceeding, and carefully review the transaction summary shown by pacman. The script does not run `pacman -Sy` on its own; partial upgrades performed this way are unsupported on Arch Linux.
+**Sistem yükseltmeleri hakkında:** Arch Linux üzerinde kısmi yükseltmeyi önlemek için kurulum betiği onayınızı aldıktan sonra `pacman -Syu` çalıştırır. Bu komut yalnızca araç seti paketlerini değil, sisteminizde güncellenebilir durumdaki diğer paketleri de yükseltebilir. Devam etmeden önce önemli verilerinizi yedekleyin ve pacman tarafından gösterilen işlem özetini dikkatlice inceleyin. Betik kendi başına `pacman -Sy` çalıştırmaz; bu şekilde yapılan kısmi yükseltmeler Arch Linux tarafından desteklenmez.
 
-> **Note:** Before adding the BlackArch repository, review your system's existing packages and repository configuration.
+> **Not:** BlackArch deposunu eklemeden önce sisteminizdeki mevcut paketleri ve depo yapılandırmasını inceleyin.
 
-## 🧹 Uninstallation
+## 🧹 Kaldırma
 
-To remove the installed toolset:
+Kurulan araç setini kaldırmak için:
 
 ```bash
 chmod +x uninstall.sh
 sudo ./uninstall.sh
 ```
 
-The script asks about these two actions **separately**:
+Betik şu iki işlem için **ayrı ayrı** onay ister:
 
-1. Removing the toolset packages.
-2. Removing the BlackArch repository configuration.
+1. Araç seti paketlerinin kaldırılması.
+2. BlackArch depo yapılandırmasının kaldırılması.
 
-The default answer to both prompts is **No**. Before removing the repository configuration, the script creates a timestamped backup of `/etc/pacman.conf`.
+Her iki sorunun da varsayılan yanıtı **Hayır**dır. Depo yapılandırmasını kaldırmadan önce betik, `/etc/pacman.conf` dosyasının zaman damgalı bir yedeğini oluşturur.
 
-> **Warning:** The package-removal option uses `pacman -Rns`, which may also remove dependencies that are no longer required. Review the package list shown before proceeding.
+> **Uyarı:** Paket kaldırma seçeneği, artık gerekli olmayan bağımlılıkları da kaldırabilen `pacman -Rns` komutunu kullanır. Devam etmeden önce gösterilen paket listesini inceleyin.
 
-## 🛠️ How to use the tools
+## 🛠️ Araçları kullanma
 
-When learning a tool, the recommended order is:
+Bir aracı öğrenirken önerilen sıra şöyledir:
 
-1. Read **`HACKTOOLS.txt`** to understand what the tool does.
-2. Look for usage examples in **`HACKKOMUT.txt`**.
-3. Check the tool's own help output:
+1. Aracın ne yaptığını anlamak için **`HACKTOOLS.txt`** dosyasını okuyun.
+2. Kullanım örnekleri için **`HACKKOMUT.txt`** dosyasına bakın.
+3. Aracın kendi yardım çıktısını inceleyin:
    ```bash
    tool --help
    ```
-4. Start with a safe test on your own system or in an isolated lab.
+4. Kendi sisteminizde veya yalıtılmış bir laboratuvar ortamında güvenli bir testle başlayın.
 
-For example, for Nmap:
+Örneğin Nmap için:
 
 ```bash
 nmap --help
 ```
 
-Command-line options can vary between tool versions, so the help output for the installed version should take precedence.
+Komut satırı seçenekleri araç sürümlerine göre değişebilir. Bu nedenle kurulu sürümün yardım çıktısı öncelikli kabul edilmelidir.
 
-## 🔎 Tool coverage
+## 🔎 Araç kapsamı
 
-The toolset includes selected tools from the following areas:
+Araç seti aşağıdaki alanlardan seçilmiş araçları içerir:
 
-- 🕸️ Web application security testing and proxy workflows
-- 🔎 Domain, subdomain, URL, and endpoint reconnaissance
-- 🧪 HTTP parameter discovery, fuzzing, and vulnerability scanning
-- 🔐 XSS, CORS, GraphQL, and command-injection testing
-- 🌐 Supporting network discovery and OSINT for authorized bug bounty scope
+- 🕸️ Web uygulaması güvenlik testleri ve proxy iş akışları
+- 🔎 Etki alanı, alt etki alanı, URL ve uç nokta keşfi
+- 🧪 HTTP parametre keşfi, fuzzing ve güvenlik açığı taraması
+- 🔐 XSS, CORS, GraphQL ve komut enjeksiyonu testleri
+- 🌐 Yetkilendirilmiş bug bounty kapsamı için yardımcı ağ keşfi ve OSINT
 
-This project is a **bug-bounty-focused selection**, not the complete BlackArch tool catalog. It prioritizes web application testing, scoped reconnaissance, endpoint discovery, fuzzing, and vulnerability validation. Wireless attack, phishing, password-list generation, and general exploitation frameworks are intentionally excluded from the installation package list.
+Bu proje, **bug bounty odaklı bir araç seçkisidir**; BlackArch araç kataloğunun tamamı değildir. Web uygulaması testlerine, kapsam dâhilindeki keşif çalışmalarına, uç nokta tespitine, fuzzing'e ve güvenlik açığı doğrulamasına öncelik verir. Kablosuz ağ saldırıları, kimlik avı, parola listesi üretimi ve genel istismar çerçeveleri kurulum paket listesinin dışında özellikle tutulmuştur.
 
-## 📚 How to use the files
+## 📚 Dosyaları kullanma
 
-**If you're just getting started:**
+**Yeni başlıyorsanız:**
 
-`HACKTOOLS.txt` → learn what a tool does  
+`HACKTOOLS.txt` → aracın ne yaptığını öğrenin  
 ↓  
-`HACKKOMUT.txt` → review basic commands  
+`HACKKOMUT.txt` → temel komutları inceleyin  
 ↓  
-`tool --help` → learn the available options  
+`tool --help` → kullanılabilir seçenekleri öğrenin  
 ↓  
-Practice safely in your own lab
+Kendi laboratuvarınızda güvenli biçimde pratik yapın
 
-**If you want to install the tools:**
+**Araçları kurmak istiyorsanız:**
 
-`blackarch.txt` → review the packages to be installed  
+`blackarch.txt` → kurulacak paketleri inceleyin  
 ↓  
-`install.sh` → run the automated installation
+`install.sh` → otomatik kurulumu başlatın
 
-## 🔐 Authorized use
+## 🔐 Yetkili kullanım
 
-Some tools in this project can perform active scanning, traffic manipulation, load or stress testing, wireless attack simulation, or authentication testing.
+Bu projedeki bazı araçlar etkin tarama, trafik manipülasyonu, yük veya stres testi, kablosuz saldırı simülasyonu ya da kimlik doğrulama testi gerçekleştirebilir.
 
-Use these tools only on:
+Bu araçları yalnızca şu ortamlarda kullanın:
 
-- systems you own,
-- your own labs,
-- CTF and training environments, or
-- systems for which you have explicit authorization.
+- Sahibi olduğunuz sistemlerde,
+- Kendi laboratuvar ortamlarınızda,
+- CTF ve eğitim ortamlarında veya
+- Açıkça yetkilendirildiğiniz sistemlerde.
 
-Do not scan, test, or modify traffic on systems or networks without authorization.
+Yetkiniz olmadan sistemleri ya da ağları taramayın, test etmeyin veya trafiklerini değiştirmeyin.
 
-Do not use real passwords, API keys, tokens, cookies, or other secrets in examples.
+Örneklerde gerçek parolalar, API anahtarları, belirteçler (token), çerezler veya başka gizli bilgiler kullanmayın.
 
-## ⚠️ Keeping information up to date
+## ⚠️ Bilgileri güncel tutma
 
-BlackArch packages and upstream projects may change over time. If a command does not behave as expected, first check:
+BlackArch paketleri ve upstream projeler zaman içinde değişebilir. Bir komut beklendiği gibi çalışmıyorsa önce şunu kontrol edin:
 
 ```bash
 tool --help
 ```
 
-Consulting the tool's current upstream documentation is also one of the most reliable ways to identify version-specific command-line changes.
+Sürüme özgü komut satırı değişikliklerini belirlemek için aracın güncel upstream belgelerine başvurmak da en güvenilir yöntemlerden biridir.
 
-## 📄 License
+## 📄 Lisans
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+Bu proje MIT Lisansı kapsamında lisanslanmıştır. Ayrıntılar için `LICENSE` dosyasına bakın.
