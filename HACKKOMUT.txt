@@ -51,7 +51,7 @@ JavaScript dosyaları içerisindeki bağlantıları ve uç noktaları incelemek 
 
 [ KOMUT ]
 ```bash
-linkfinder -i file://$PWD/index-BhYj0Brp.js -o cli
+linkfinder -i file://$PWD/index.js -o cli
 ```
 
 
@@ -67,7 +67,7 @@ API anahtarlarını, parolaları ve gizli uç noktaları aramak için kullanıl�
 
 [ TEMEL KULLANIM ]
 ```bash
-secretfinder -i file://$PWD/index-BhYj0Brp.js -o cli
+secretfinder -i file://$PWD/index.js -o cli
 ```
 
 
